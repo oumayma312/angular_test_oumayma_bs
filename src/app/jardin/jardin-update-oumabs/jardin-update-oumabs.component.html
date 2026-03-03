@@ -1,0 +1,22 @@
+<div class="container mt-5">
+	<h2>Update Jardin</h2>
+	<form *ngIf="jardinForm" [formGroup]="jardinForm" (ngSubmit)="submit()">
+		<div class="mb-3">
+			<label for="adresse" class="form-label">Adresse:</label>
+			<input id="adresse" class="form-control" formControlName="adresse" />
+		</div>
+		<div class="mb-3 form-check">
+			<input id="status" type="checkbox" class="form-check-input" formControlName="status" />
+			<label for="status" class="form-check-label">Status</label>
+		</div>
+		<div class="mb-3">
+			<label for="date_entretien" class="form-label">Date entretien:</label>
+			<input id="date_entretien" type="date" class="form-control" formControlName="date_entretien" />
+		</div>
+		<div class="mb-3">
+			<label for="surface" class="form-label">Surface:</label>
+			<input id="surface" type="number" class="form-control" formControlName="surface" />
+		</div>
+		<button type="submit" class="btn btn-primary" [disabled]="jardinForm.invalid">Save</button>
+	</form>
+</div>

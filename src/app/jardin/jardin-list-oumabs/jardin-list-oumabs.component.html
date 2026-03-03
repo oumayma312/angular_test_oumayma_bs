@@ -1,0 +1,28 @@
+<div class="container mt-4">
+	<h2>Jardins</h2>
+	<button class="btn btn-primary mb-3" (click)="router.navigate(['/jardin/add'])">Add new</button>
+	<table class="table table-striped" *ngIf="jardins.length">
+		<thead>
+			<tr>
+				<th>Adresse</th>
+				<th>Status</th>
+				<th>Date</th>
+				<th>Surface</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let j of jardins">
+				<td>{{ j.adresse }}</td>
+				<td>{{ j.status ? 'Yes' : 'No' }}</td>
+				<td>{{ j.date_entretien | date }}</td>
+				<td>{{ j.surface }}</td>
+				<td>
+					<button class="btn btn-sm btn-secondary" (click)="edit(j)">Edit</button>
+					<button class="btn btn-sm btn-danger" (click)="delete(j)">Delete</button>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<p *ngIf="!jardins.length">No jardins yet.</p>
+</div>

@@ -1,0 +1,35 @@
+<h2>Add Jardin</h2>
+
+<form [formGroup]="jardinForm" (ngSubmit)="submitJardinForm()">
+	<label>
+		Adresse:
+		<input formControlName="adresse" />
+	</label>
+	<div *ngIf="adresse?.invalid && adresse?.touched" class="error">
+		Adresse is required (min 5 chars).
+	</div>
+
+	<label>
+		Status:
+		<input type="checkbox" formControlName="status" />
+	</label>
+
+	<label>
+		Date entretien:
+		<input type="date" formControlName="date_entretien" />
+	</label>
+	<div *ngIf="date_entretien?.invalid && date_entretien?.touched" class="error">
+		Date is required.
+	</div>
+
+	<label>
+		Surface:
+		<input type="number" formControlName="surface" />
+	</label>
+	<div *ngIf="surface?.invalid && surface?.touched" class="error">
+		Surface must be zero or more.
+	</div>
+
+	<button type="submit" [disabled]="jardinForm.invalid">Save</button>
+</form>
+
